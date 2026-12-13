@@ -1,0 +1,56 @@
+{
+  "clusters": {
+    "cluster-chain-sitabuldi": [
+      "cmp-001",
+      "cmp-002",
+      "cmp-003",
+      "cmp-004",
+      "cmp-005"
+    ],
+    "cluster-burglary-west": [
+      "cmp-006",
+      "cmp-007",
+      "cmp-008",
+      "cmp-009"
+    ],
+    "cluster-mobile-starbus": [
+      "cmp-010",
+      "cmp-011",
+      "cmp-012",
+      "cmp-013",
+      "cmp-014"
+    ],
+    "cluster-cyber-electricity": [
+      "cmp-015",
+      "cmp-016",
+      "cmp-017",
+      "cmp-018",
+      "cmp-019"
+    ],
+    "cluster-bike-parking": [
+      "cmp-020",
+      "cmp-021",
+      "cmp-022",
+      "cmp-023",
+      "cmp-024"
+    ],
+    "cluster-itwari-shutter": [
+      "cmp-025",
+      "cmp-026",
+      "cmp-027",
+      "cmp-028"
+    ],
+    "cluster-atm-swap": [
+      "cmp-029",
+      "cmp-030",
+      "cmp-031",
+      "cmp-032"
+    ],
+    "cluster-jogger-snatch": [
+      "cmp-033",
+      "cmp-034",
+      "cmp-035"
+    ]
+  },
+  "description": "Ground truth related complaint clusters for SIPIP Phase I evaluation"
+}

@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #F8F7F4;
+  --foreground: #111827;
+  --paper-card: #FFFFFF;
+  --paper-border: #D8D5CD;
+  --paper-subtle: #F1EFEA;
+  --khaki-accent: #8C733E;
+  --khaki-light: #F7F4EC;
+  --ink-primary: #0F172A;
+  --alert-red: #991B1B;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  background-image: linear-gradient(rgba(248, 247, 244, 0.82), rgba(248, 247, 244, 0.88)), url('/images/safe_city_sunrise.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+h1, h2, h3, .font-serif-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+
+code, kbd, samp, pre, .font-mono-record {
+  font-family: 'IBM Plex Mono', Menlo, Monaco, Consolas, monospace;
+}
+
+/* Office Stamp Badge Styling */
+.badge-stamp {
+  font-family: 'IBM Plex Mono', Menlo, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.badge-stamp-registered {
+  border-color: #64748B;
+  background-color: #F8FAFC;
+  color: #334155;
+}
+
+.badge-stamp-investigation {
+  border-color: #D97706;
+  background-color: #FFFBEB;
+  color: #92400E;
+}
+
+.badge-stamp-evidence {
+  border-color: #0284C7;
+  background-color: #F0F9FF;
+  color: #0369A1;
+}
+
+.badge-stamp-chargesheet {
+  border-color: #7C3AED;
+  background-color: #F5F3FF;
+  color: #6D28D9;
+}
+
+.badge-stamp-closed {
+  border-color: #059669;
+  background-color: #ECFDF5;
+  color: #065F46;
+}
+
+.badge-stamp-urgent {
+  border-color: #DC2626;
+  background-color: #FEF2F2;
+  color: #991B1B;
+}
+
+.badge-stamp-ai-draft {
+  border-color: #8C733E;
+  background-color: #FBF8F1;
+  color: #6E5A2D;
+}
+
+/* 1px Record Table styling */
+.table-records {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--paper-border);
+  background-color: #FFFFFF;
+}
+
+.table-records th {
+  background-color: #F1EFEA;
+  color: #475569;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--paper-border);
+  text-align: left;
+}
+
+.table-records td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #EBE8E1;
+  font-size: 0.84rem;
+  color: #1E293B;
+  vertical-align: middle;
+}
+
+.table-records tr:last-child td {
+  border-bottom: none;
+}
+
+.table-records tr:hover td {
+  background-color: #FAF9F5;
+}
+
+/* Custom Scrollbars for dense records console */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F1EFEA;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
