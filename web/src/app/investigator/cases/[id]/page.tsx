@@ -61,6 +61,15 @@ export default function CaseDetailPage() {
   const [updatingStatus, setUpdatingStatus] = useState(false);
   const [reassigning, setReassigning] = useState(false);
 
+  // SQLite CCTV & Digital Evidence Integration
+  const [sqliteEvidence, setSqliteEvidence] = useState<any[]>([]);
+  const [allSqliteEvidence, setAllSqliteEvidence] = useState<any[]>([]);
+  const [selectedAttachEvidenceId, setSelectedAttachEvidenceId] = useState("");
+  const [attachNotes, setAttachNotes] = useState("");
+  const [attachingEvidence, setAttachingEvidence] = useState(false);
+  const [playingCctvEvidence, setPlayingCctvEvidence] = useState<any | null>(null);
+  const [verifyingSqliteId, setVerifyingSqliteId] = useState<string | null>(null);
+
   // Active Tab
   const [activeTab, setActiveTab] = useState<
     "intelligence" | "evidence" | "links_timeline" | "narrative" | "audit"
@@ -95,6 +104,19 @@ export default function CaseDetailPage() {
         setLinkedNodes(data.linkedNodes || []);
         setCctvLeads(data.cctvLeads || []);
         setInvestigators(data.investigators || []);
+
+        const [caseEvRes, allEvRes] = await Promise.all([
+          fetch(`/api/cases/${caseId}/evidence`),
+          fetch("/api/evidence/digital"),
+        ]);
+        if (caseEvRes.ok) {
+          const ceData = await caseEvRes.json();
+          setSqliteEvidence(ceData.evidence || []);
+        }
+        if (allEvRes.ok) {
+          const aeData = await allEvRes.json();
+          setAllSqliteEvidence(aeData.evidence || []);
+        }
       } catch (err: any) {
         setError(err.message || "Failed to load case data");
       } finally {
@@ -118,6 +140,18 @@ export default function CaseDetailPage() {
         setLinkedNodes(data.linkedNodes || []);
         setCctvLeads(data.cctvLeads || []);
         setInvestigators(data.investigators || []);
+      }
+      const [caseEvRes, allEvRes] = await Promise.all([
+        fetch(`/api/cases/${caseId}/evidence`),
+        fetch("/api/evidence/digital"),
+      ]);
+      if (caseEvRes.ok) {
+        const ceData = await caseEvRes.json();
+        setSqliteEvidence(ceData.evidence || []);
+      }
+      if (allEvRes.ok) {
+        const aeData = await allEvRes.json();
+        setAllSqliteEvidence(aeData.evidence || []);
       }
     } catch (e) {
       console.error("Refresh error:", e);
@@ -842,6 +876,253 @@ export default function CaseDetailPage() {
                               className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase bg-[#F1EFEA] hover:bg-[#0F172A] hover:text-white text-slate-800 border border-[#D8D5CD] rounded-xs whitespace-nowrap transition-colors"
                             >
                               {verifyingId === e.id ? "Checking..." : "Verify SHA-256"}
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </div>
+
+              {/* Integrated SQLite CCTV & Digital Evidence Section */}
+              <div className="bg-white border border-[#D8D5CD] rounded-xs overflow-hidden">
+                <div className="px-4 py-3 bg-[#F1EFEA] border-b border-[#D8D5CD] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <span className="font-serif font-bold text-sm text-slate-900">
+                      Attached CCTV Recordings &amp; Digital Evidence Vault
+                    </span>
+                    <div className="text-[11px] text-slate-600">
+                      Linked from SQLite Digital Evidence Registry ({sqliteEvidence.length} attached)
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href="/investigator/cctv-recordings"
+                      className="px-2.5 py-1 bg-white border border-[#D8D5CD] hover:bg-[#FAF9F6] text-[11px] font-semibold text-slate-800 rounded-xs"
+                    >
+                      + Upload New CCTV
+                    </Link>
+                    <Link
+                      href="/investigator/evidence-verification"
+                      className="px-2.5 py-1 bg-[#8C733E] text-white text-[11px] font-semibold rounded-xs"
+                    >
+                      Verify Console
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Attach existing CCTV recording / digital evidence to this case */}
+                <form
+                  onSubmit={async (evForm) => {
+                    evForm.preventDefault();
+                    if (!selectedAttachEvidenceId) return;
+                    setAttachingEvidence(true);
+                    try {
+                      const attachRes = await fetch(`/api/cases/${caseId}/evidence`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                          evidence_id: selectedAttachEvidenceId,
+                          notes: attachNotes.trim(),
+                        }),
+                      });
+                      const attachData = await attachRes.json();
+                      if (!attachRes.ok) {
+                        alert(attachData.error || "Failed to attach evidence to case");
+                        return;
+                      }
+                      setSelectedAttachEvidenceId("");
+                      setAttachNotes("");
+                      await refreshData();
+                    } catch (err) {
+                      console.error(err);
+                    } finally {
+                      setAttachingEvidence(false);
+                    }
+                  }}
+                  className="p-4 bg-[#FAF9F6] border-b border-[#E8E5DE] flex flex-col sm:flex-row gap-2 items-stretch sm:items-end text-xs"
+                >
+                  <div className="flex-1">
+                    <label className="block font-mono text-[10px] uppercase font-semibold text-slate-600 mb-1">
+                      Attach Existing CCTV Recording / Digital Evidence
+                    </label>
+                    <select
+                      value={selectedAttachEvidenceId}
+                      onChange={(e) => setSelectedAttachEvidenceId(e.target.value)}
+                      required
+                      className="w-full p-2 border border-[#D8D5CD] rounded-xs bg-white font-mono"
+                    >
+                      <option value="">-- Select Evidence ID from Vault --</option>
+                      {allSqliteEvidence.map((item) => (
+                        <option key={item.evidence_id} value={item.evidence_id}>
+                          {item.evidence_id} — {item.file_name} (
+                          {item.source_type === "CCTV_RECORDING"
+                            ? `${item.camera_id || "CCTV"}`
+                            : "Digital File"}
+                          )
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="sm:w-64">
+                    <label className="block font-mono text-[10px] uppercase font-semibold text-slate-600 mb-1">
+                      Custody Link Note
+                    </label>
+                    <input
+                      type="text"
+                      value={attachNotes}
+                      onChange={(e) => setAttachNotes(e.target.value)}
+                      placeholder="Relevance to case..."
+                      className="w-full p-2 border border-[#D8D5CD] rounded-xs bg-white"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={attachingEvidence || !selectedAttachEvidenceId}
+                    className="px-4 py-2 bg-[#0F172A] text-white font-semibold rounded-xs disabled:opacity-50"
+                  >
+                    {attachingEvidence ? "Attaching..." : "Attach to Case"}
+                  </button>
+                </form>
+
+                {playingCctvEvidence && (
+                  <div className="p-4 bg-slate-950 text-white border-b border-[#D8D5CD]">
+                    <div className="flex items-center justify-between text-xs mb-2">
+                      <div className="font-mono">
+                        Playing: <strong>{playingCctvEvidence.evidence_id}</strong> —{" "}
+                        {playingCctvEvidence.file_name} ({playingCctvEvidence.camera_id || "Video"})
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setPlayingCctvEvidence(null)}
+                        className="px-2 py-0.5 bg-slate-800 border border-slate-600 rounded-xs text-[11px]"
+                      >
+                        Close Player
+                      </button>
+                    </div>
+                    <video
+                      key={playingCctvEvidence.evidence_id}
+                      controls
+                      autoPlay
+                      src={`/api/evidence/digital/stream/${encodeURIComponent(
+                        playingCctvEvidence.evidence_id
+                      )}`}
+                      className="w-full max-h-80 bg-black rounded-xs"
+                    />
+                  </div>
+                )}
+
+                {sqliteEvidence.length === 0 ? (
+                  <div className="p-6 text-center text-xs text-slate-500 font-mono">
+                    No SQLite CCTV recordings or digital vault items attached to this case yet.
+                  </div>
+                ) : (
+                  <table className="table-records">
+                    <thead>
+                      <tr>
+                        <th>Evidence ID</th>
+                        <th>Source &amp; File</th>
+                        <th>Camera / Custody Info</th>
+                        <th>SHA-256 Verification</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sqliteEvidence.map((item) => (
+                        <tr key={item.evidence_id}>
+                          <td className="font-mono font-bold text-[11px] text-slate-900 whitespace-nowrap">
+                            {item.evidence_id}
+                            <div className="text-[10px] font-normal text-slate-500">
+                              {item.status}
+                            </div>
+                          </td>
+                          <td className="text-xs">
+                            <div className="font-semibold text-slate-900">
+                              {item.file_name}
+                            </div>
+                            <div className="text-[11px] text-slate-600">
+                              {item.description}
+                            </div>
+                          </td>
+                          <td className="text-xs text-slate-700">
+                            {item.source_type === "CCTV_RECORDING" ? (
+                              <div>
+                                <div className="font-mono font-semibold">
+                                  {item.camera_id} ({item.recording_date} {item.recording_time})
+                                </div>
+                                <div className="text-[11px] text-slate-500">
+                                  {item.camera_location}
+                                </div>
+                              </div>
+                            ) : (
+                              <div>
+                                Digital Evidence • Uploaded by {item.uploaded_by_name}
+                              </div>
+                            )}
+                          </td>
+                          <td className="text-xs">
+                            <div className="font-mono text-[10px] text-slate-600">
+                              {item.sha256_hash?.slice(0, 18)}...
+                            </div>
+                            <span
+                              className={`badge-stamp mt-1 inline-block ${
+                                item.latest_verification?.result === "Verified"
+                                  ? "border-emerald-700 bg-emerald-50 text-emerald-900"
+                                  : item.latest_verification?.result === "Failed" ||
+                                    item.latest_verification?.result === "File Not Found"
+                                  ? "border-red-700 bg-red-50 text-red-900"
+                                  : "border-slate-500 bg-slate-50 text-slate-700"
+                              }`}
+                            >
+                              {item.latest_verification?.result || "Not Yet Verified"}
+                            </span>
+                          </td>
+                          <td className="whitespace-nowrap space-x-1.5">
+                            {item.source_type === "CCTV_RECORDING" && (
+                              <button
+                                type="button"
+                                onClick={() => setPlayingCctvEvidence(item)}
+                                className="px-2 py-1 text-[10px] font-mono font-semibold bg-[#0F172A] text-white rounded-xs"
+                              >
+                                Play
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              disabled={verifyingSqliteId === item.evidence_id}
+                              onClick={async () => {
+                                setVerifyingSqliteId(item.evidence_id);
+                                try {
+                                  const vRes = await fetch(
+                                    `/api/evidence/digital/${encodeURIComponent(
+                                      item.evidence_id
+                                    )}/verify`,
+                                    { method: "POST" }
+                                  );
+                                  const vData = await vRes.json();
+                                  if (vRes.ok) {
+                                    setVerifyAlert({
+                                      result:
+                                        vData.result === "Verified"
+                                          ? "PASSED"
+                                          : "TAMPERED_ALERT",
+                                      message: `${vData.evidence_id}: ${vData.result} — ${vData.notes}`,
+                                      expectedHash: vData.original_hash,
+                                      computedHash: vData.calculated_hash,
+                                      fileName: vData.file_name,
+                                    });
+                                    await refreshData();
+                                  }
+                                } finally {
+                                  setVerifyingSqliteId(null);
+                                }
+                              }}
+                              className="px-2 py-1 text-[10px] font-mono font-semibold bg-[#F1EFEA] hover:bg-[#8C733E] hover:text-white border border-[#D8D5CD] text-slate-800 rounded-xs"
+                            >
+                              {verifyingSqliteId === item.evidence_id
+                                ? "Checking..."
+                                : "Verify SHA-256"}
                             </button>
                           </td>
                         </tr>

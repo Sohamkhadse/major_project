@@ -249,3 +249,124 @@ def analyze_cctv_frame(
             "thumbnail_base64": None,
         }
 
+
+def analyze_video_file_segments(file_path: str) -> Dict[str, Any]:
+    """
+    Execute real OpenCV frame sampling across an actual uploaded video file.
+    Detects people and vehicles (cars / two-wheelers) with timestamps and confidence scores.
+    Never fabricates fake AI results if the video cannot be decoded, and never claims facial recognition.
+    """
+    if not file_path or not os.path.isfile(file_path):
+        return {
+            "engine": "OpenCV HOG+Contour Demo Detector",
+            "model_status": "FILE_NOT_FOUND",
+            "disclaimer": "Demo CV analysis only. No facial recognition or individual identification. Human verification mandatory.",
+            "duration_seconds": None,
+            "segments": [],
+            "note": "Uploaded video file could not be located on disk.",
+        }
+
+    try:
+        import cv2
+
+        cap = cv2.VideoCapture(file_path)
+        if not cap.isOpened():
+            cap.release()
+            return {
+                "engine": "OpenCV HOG+Contour Demo Detector",
+                "model_status": "UNSUPPORTED_CODEC",
+                "disclaimer": "Demo CV analysis only. No facial recognition or individual identification. Human verification mandatory.",
+                "duration_seconds": None,
+                "segments": [],
+                "note": "Video container/codec could not be decoded by OpenCV; no simulated detections were generated.",
+            }
+
+        fps = float(cap.get(cv2.CAP_PROP_FPS) or 0.0)
+        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+        duration_sec = round(total_frames / fps, 2) if fps > 0 and total_frames > 0 else None
+
+        sample_indices = [0]
+        if total_frames > 4:
+            sample_indices = sorted(list({0, total_frames // 4, total_frames // 2, (3 * total_frames) // 4}))
+
+        hog = cv2.HOGDescriptor()
+        hog.setSVMDetector(cv2.HOGDescriptor_getDefaultPeopleDetector())
+
+        segments: List[Dict[str, Any]] = []
+        for idx in sample_indices:
+            cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
+            ok, frame = cap.read()
+            if not ok or frame is None:
+                continue
+
+            h, w = frame.shape[:2]
+            lighting, quality = _analyze_lighting_and_quality(frame)
+            ts_sec = round(idx / fps, 1) if fps > 0 else float(idx)
+            mins = int(ts_sec // 60)
+            secs = int(ts_sec % 60)
+            ts_label = f"{mins:02d}:{secs:02d}"
+
+            objs: List[Dict[str, Any]] = []
+            # Person detection (OpenCV HOG)
+            resized = cv2.resize(frame, (640, 360)) if (w != 640 or h != 360) else frame
+            rects, weights = hog.detectMultiScale(resized, winStride=(8, 8), padding=(8, 8), scale=1.05)
+            for wt in weights[:3]:
+                objs.append({
+                    "label": "person",
+                    "confidence": round(float(min(0.94, max(0.52, 0.52 + float(wt) * 0.25))), 2),
+                })
+
+            # Vehicle contour proposal (car vs two-wheeler)
+            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            edges = cv2.Canny(cv2.GaussianBlur(gray, (5, 5), 0), 40, 130)
+            closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (9, 9)))
+            contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            min_area = (w * h) * 0.025
+            max_area = (w * h) * 0.45
+            for cnt in contours:
+                _, y, bw, bh = cv2.boundingRect(cnt)
+                area = bw * bh
+                if y < int(h * 0.12) or area < min_area or area > max_area:
+                    continue
+                aspect = bw / max(1, bh)
+                if aspect > 1.35 and area > (w * h) * 0.08:
+                    objs.append({"label": "car", "confidence": round(min(0.9, 0.62 + quality * 0.2), 2)})
+                elif 0.8 <= aspect <= 1.35:
+                    objs.append({"label": "two-wheeler", "confidence": round(min(0.86, 0.58 + quality * 0.2), 2)})
+                if len(objs) >= 4:
+                    break
+
+            segments.append({
+                "frame_index": idx,
+                "timestamp_seconds": ts_sec,
+                "timestamp_label": ts_label,
+                "lighting_condition": lighting,
+                "quality_score": quality,
+                "detections": objs,
+            })
+
+        cap.release()
+        return {
+            "engine": "OpenCV HOG+Contour Demo Detector",
+            "model_status": "EXECUTED_DEMO",
+            "disclaimer": "Demo CV analysis only. No facial recognition or individual identification. Human verification mandatory.",
+            "duration_seconds": duration_sec,
+            "segments": segments,
+            "note": (
+                f"Analyzed {len(segments)} sampled frame(s) from actual video."
+                if segments
+                else "No decodable frames were returned from the video stream."
+            ),
+        }
+    except Exception as e:
+        logger.warning(f"Video segment analysis error: {e}")
+        return {
+            "engine": "OpenCV HOG+Contour Demo Detector",
+            "model_status": "ERROR",
+            "disclaimer": "Demo CV analysis only. No facial recognition or individual identification. Human verification mandatory.",
+            "duration_seconds": None,
+            "segments": [],
+            "note": f"Analysis could not be completed: {e}",
+        }
+
+

@@ -32,9 +32,33 @@ export const Sidebar: React.FC<SidebarProps> = ({ userRole }) => {
             section: "OPERATIONAL",
           },
           {
-            label: "CCTV Evidence Search",
+            label: "CCTV Cameras",
+            href: "/investigator/cctv-cameras",
+            badge: "Registry",
+            section: "OPERATIONAL",
+          },
+          {
+            label: "CCTV Recordings",
+            href: "/investigator/cctv-recordings",
+            badge: "Player",
+            section: "OPERATIONAL",
+          },
+          {
+            label: "Evidence Search",
             href: "/investigator/cctv-search",
-            badge: "CV Index",
+            badge: "Index",
+            section: "OPERATIONAL",
+          },
+          {
+            label: "Digital Evidence",
+            href: "/investigator/digital-evidence",
+            badge: "Vault",
+            section: "OPERATIONAL",
+          },
+          {
+            label: "Evidence Verification",
+            href: "/investigator/evidence-verification",
+            badge: "SHA-256",
             section: "OPERATIONAL",
           },
           {

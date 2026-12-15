@@ -514,7 +514,7 @@
         "is_ai_draft": false,
         "ai_model_used": "Human Verified"
       },
-      "status": "SUBMITTED",
+      "status": "CONVERTED_TO_CASE",
       "embedding": [
         0,
         0,
@@ -902,8 +902,9 @@
         0.058395716247378375
       ],
       "createdAt": "2026-10-20T20:15:00",
-      "updatedAt": "2026-10-20T20:15:00",
-      "isSynthetic": true
+      "updatedAt": "2026-12-15T16:34:28.164Z",
+      "isSynthetic": true,
+      "caseId": "cas-mxox9490"
     },
     {
       "id": "cmp-003",
@@ -26143,6 +26144,36 @@
   ],
   "cases": [
     {
+      "id": "cas-mxox9490",
+      "caseNumber": "CAS/2026/00008",
+      "complaintId": "cmp-002",
+      "complaintNumber": "SIP/2026/00002",
+      "assignedToId": "usr-admin-01",
+      "assignedToName": "ACP Milind S. Deshpande",
+      "priority": "HIGH",
+      "status": "UNDER_INVESTIGATION",
+      "station": "Sitabuldi (demo)",
+      "incidentType": "CHAIN_SNATCHING",
+      "summary": "Investigation into motorcycle-borne snatching at Variety Square.",
+      "createdAt": "2026-12-15T16:34:28.164Z",
+      "updatedAt": "2026-12-15T16:34:28.194Z"
+    },
+    {
+      "id": "cas-mxox0u5r",
+      "caseNumber": "CAS/2026/00007",
+      "complaintId": "cmp-002",
+      "complaintNumber": "SIP/2026/00002",
+      "assignedToId": "usr-admin-01",
+      "assignedToName": "ACP Milind S. Deshpande",
+      "priority": "HIGH",
+      "status": "UNDER_INVESTIGATION",
+      "station": "Sitabuldi (demo)",
+      "incidentType": "CHAIN_SNATCHING",
+      "summary": "Investigation into motorcycle-borne snatching at Variety Square.",
+      "createdAt": "2026-12-15T16:28:01.839Z",
+      "updatedAt": "2026-12-15T16:28:02.163Z"
+    },
+    {
       "id": "cas-001",
       "caseNumber": "CAS/2026/00001",
       "complaintId": "cmp-001",
@@ -26235,6 +26266,104 @@
   ],
   "evidence": [
     {
+      "id": "evi-mxox94aw",
+      "caseId": "cas-001",
+      "uploadedById": "usr-investigator-01",
+      "uploadedByName": "Sub-Inspector Rajesh V. Kadam",
+      "fileName": "tamper_test_1797352468232.txt",
+      "filePath": "/uploads/evidence/tamper_test_1797352468232.txt",
+      "fileSize": 27,
+      "mimeType": "text/plain",
+      "description": "Integrity tamper-detection test artifact",
+      "sha256Hash": "6b2f1d590208bdaecd7c64ca4272510be1f18f45b831f0dd445ffc873c4b3f8b",
+      "captureSource": "TEST-UNIT-01",
+      "captureLocation": "Sitabuldi Test Lab",
+      "captureTimestamp": "2026-12-15T16:34:28.232Z",
+      "integrityStatus": "TAMPERED_ALERT",
+      "verificationHistory": [
+        {
+          "verifiedAt": "2026-12-15T16:34:28.243Z",
+          "verifiedById": "usr-investigator-01",
+          "verifiedByName": "Sub-Inspector Rajesh V. Kadam",
+          "result": "TAMPERED_ALERT",
+          "expectedHash": "6b2f1d590208bdaecd7c64ca4272510be1f18f45b831f0dd445ffc873c4b3f8b",
+          "computedHash": "3edeb312eea2850883006339cdbf2677dd3f4638cb802be996a2618e99798b61",
+          "note": "ALERT: SHA-256 hash mismatch! File contents differ from originally recorded fingerprint."
+        }
+      ],
+      "createdAt": "2026-12-15T16:34:28.232Z",
+      "lastVerifiedAt": "2026-12-15T16:34:28.243Z",
+      "lastVerifiedByName": "Sub-Inspector Rajesh V. Kadam",
+      "lastComputedHash": "3edeb312eea2850883006339cdbf2677dd3f4638cb802be996a2618e99798b61"
+    },
+    {
+      "id": "evi-mxox949b",
+      "caseId": "cas-mxox9490",
+      "uploadedById": "usr-investigator-01",
+      "uploadedByName": "Sub-Inspector Rajesh V. Kadam",
+      "fileName": "variety_sq_cctv_snip.jpg",
+      "filePath": "/uploads/evidence/variety_sq_cctv_snip.jpg",
+      "fileSize": 345120,
+      "mimeType": "image/jpeg",
+      "description": "CCTV snapshot showing suspect motorcycle speeding towards Maharajbagh.",
+      "sha256Hash": "c936a60f2291b942decc4a4fee8a23546177ed580cb5e3a9efb2a38c49a69bf8",
+      "captureSource": "Station Evidence Upload",
+      "captureLocation": "Not specified",
+      "captureTimestamp": "2026-12-15T16:34:28.175Z",
+      "integrityStatus": "UNVERIFIED",
+      "verificationHistory": [],
+      "createdAt": "2026-12-15T16:34:28.175Z"
+    },
+    {
+      "id": "evi-mxox0us0",
+      "caseId": "cas-001",
+      "uploadedById": "usr-investigator-01",
+      "uploadedByName": "Sub-Inspector Rajesh V. Kadam",
+      "fileName": "tamper_test_1797352082636.txt",
+      "filePath": "/uploads/evidence/tamper_test_1797352082636.txt",
+      "fileSize": 27,
+      "mimeType": "text/plain",
+      "description": "Integrity tamper-detection test artifact",
+      "sha256Hash": "6b2f1d590208bdaecd7c64ca4272510be1f18f45b831f0dd445ffc873c4b3f8b",
+      "captureSource": "TEST-UNIT-01",
+      "captureLocation": "Sitabuldi Test Lab",
+      "captureTimestamp": "2026-12-15T16:28:02.640Z",
+      "integrityStatus": "TAMPERED_ALERT",
+      "verificationHistory": [
+        {
+          "verifiedAt": "2026-12-15T16:28:02.692Z",
+          "verifiedById": "usr-investigator-01",
+          "verifiedByName": "Sub-Inspector Rajesh V. Kadam",
+          "result": "TAMPERED_ALERT",
+          "expectedHash": "6b2f1d590208bdaecd7c64ca4272510be1f18f45b831f0dd445ffc873c4b3f8b",
+          "computedHash": "3edeb312eea2850883006339cdbf2677dd3f4638cb802be996a2618e99798b61",
+          "note": "ALERT: SHA-256 hash mismatch! File contents differ from originally recorded fingerprint."
+        }
+      ],
+      "createdAt": "2026-12-15T16:28:02.640Z",
+      "lastVerifiedAt": "2026-12-15T16:28:02.692Z",
+      "lastVerifiedByName": "Sub-Inspector Rajesh V. Kadam",
+      "lastComputedHash": "3edeb312eea2850883006339cdbf2677dd3f4638cb802be996a2618e99798b61"
+    },
+    {
+      "id": "evi-mxox0u8t",
+      "caseId": "cas-mxox0u5r",
+      "uploadedById": "usr-investigator-01",
+      "uploadedByName": "Sub-Inspector Rajesh V. Kadam",
+      "fileName": "variety_sq_cctv_snip.jpg",
+      "filePath": "/uploads/evidence/variety_sq_cctv_snip.jpg",
+      "fileSize": 345120,
+      "mimeType": "image/jpeg",
+      "description": "CCTV snapshot showing suspect motorcycle speeding towards Maharajbagh.",
+      "sha256Hash": "3bd8bedccb0761a82d962b19498149060b168181b4dc047206a63d9a6e6d5f81",
+      "captureSource": "Station Evidence Upload",
+      "captureLocation": "Not specified",
+      "captureTimestamp": "2026-12-15T16:28:01.949Z",
+      "integrityStatus": "UNVERIFIED",
+      "verificationHistory": [],
+      "createdAt": "2026-12-15T16:28:01.949Z"
+    },
+    {
       "id": "evi-001",
       "caseId": "cas-001",
       "uploadedById": "usr-investigator-01",
@@ -26248,9 +26377,31 @@
       "captureSource": "CAM-NGP-SBD-01 (Municipal Junction DVR)",
       "captureLocation": "Bata Showroom Crossing, Sitabuldi Main Road",
       "captureTimestamp": "2026-10-18T19:42:11Z",
-      "integrityStatus": "UNVERIFIED",
-      "verificationHistory": [],
-      "createdAt": "2026-10-20T14:30:00Z"
+      "integrityStatus": "PASSED",
+      "verificationHistory": [
+        {
+          "verifiedAt": "2026-12-15T16:34:28.222Z",
+          "verifiedById": "usr-investigator-01",
+          "verifiedByName": "Sub-Inspector Rajesh V. Kadam",
+          "result": "PASSED",
+          "expectedHash": "8ff6be3c5a41dfad63a254e7fae67f54315222b11d640a89d859bd5978074803",
+          "computedHash": "8ff6be3c5a41dfad63a254e7fae67f54315222b11d640a89d859bd5978074803",
+          "note": "Integrity check PASSED: stored file matches original SHA-256 fingerprint (unchanged since upload)."
+        },
+        {
+          "verifiedAt": "2026-12-15T16:28:02.605Z",
+          "verifiedById": "usr-investigator-01",
+          "verifiedByName": "Sub-Inspector Rajesh V. Kadam",
+          "result": "PASSED",
+          "expectedHash": "8ff6be3c5a41dfad63a254e7fae67f54315222b11d640a89d859bd5978074803",
+          "computedHash": "8ff6be3c5a41dfad63a254e7fae67f54315222b11d640a89d859bd5978074803",
+          "note": "Integrity check PASSED: stored file matches original SHA-256 fingerprint (unchanged since upload)."
+        }
+      ],
+      "createdAt": "2026-10-20T14:30:00Z",
+      "lastVerifiedAt": "2026-12-15T16:34:28.222Z",
+      "lastVerifiedByName": "Sub-Inspector Rajesh V. Kadam",
+      "lastComputedHash": "8ff6be3c5a41dfad63a254e7fae67f54315222b11d640a89d859bd5978074803"
     },
     {
       "id": "evi-002",
@@ -26327,8 +26478,8 @@
       "verificationStatus": "VERIFIED_LEAD",
       "verifiedById": "usr-investigator-01",
       "verifiedByName": "Sub-Inspector Rajesh V. Kadam",
-      "verificationNotes": "Matches timeline (19:42 hrs) of SIP/2026/00001 Sitabuldi chain snatching.",
-      "verifiedAt": "2026-10-20T15:00:00Z",
+      "verificationNotes": "Verified during unit test",
+      "verifiedAt": "2026-12-15T16:34:28.256Z",
       "uploadedById": "usr-investigator-01",
       "uploadedByName": "Sub-Inspector Rajesh V. Kadam",
       "createdAt": "2026-10-20T14:35:00Z"
@@ -26576,8 +26727,502 @@
       "createdAt": "2026-10-23T08:45:00Z"
     }
   ],
-  "reviewDecisions": [],
+  "reviewDecisions": [
+    {
+      "id": "rev-mxox94a9",
+      "complaintId": "cmp-001",
+      "matchedComplaintId": "cmp-005",
+      "decision": "CONFIRMED",
+      "reviewerId": "usr-investigator-01",
+      "reviewerName": "Sub-Inspector Rajesh V. Kadam",
+      "notes": "Identical suspect motorcycle and physical build observed in Munje Square CCTV footage.",
+      "decidedAt": "2026-12-15T16:34:28.209Z"
+    }
+  ],
   "auditLogs": [
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "EVIDENCE_VERIFIED",
+      "targetType": "EVIDENCE",
+      "targetId": "EVD-2026-00001",
+      "targetLabel": "sitabuldi_bata_cctv_frame_1942.jpg",
+      "details": {
+        "result": "Verified",
+        "original_hash": "8ff6be3c5a41dfad63a254e7fae67f54315222b11d640a89d859bd5978074803",
+        "calculated_hash": "8ff6be3c5a41dfad63a254e7fae67f54315222b11d640a89d859bd5978074803",
+        "verification_datetime": "2026-12-15T16:35:21.992268+00:00"
+      },
+      "id": "aud-mxoxa9sl-r7ag",
+      "timestamp": "2026-12-15T16:35:22.005Z"
+    },
+    {
+      "actorId": "usr-admin-01",
+      "actorName": "ACP Milind S. Deshpande",
+      "actorRole": "ADMIN",
+      "action": "CHAT_QUERY",
+      "targetType": "CHAT",
+      "targetId": "chat-mxox94dw",
+      "targetLabel": "USER_ROSTER (ADMIN)",
+      "details": {
+        "intent": "USER_ROSTER",
+        "modelUsed": "SIPIP Role-Scoped Engine (Local Fallback, ADMIN)"
+      },
+      "id": "aud-mxox94dw-62qw",
+      "timestamp": "2026-12-15T16:34:28.340Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "CHAT_ACCESS_DENIED",
+      "targetType": "CHAT",
+      "targetId": "chat-mxox94do",
+      "targetLabel": "Blocked USER_ROSTER for INVESTIGATOR",
+      "details": {
+        "intent": "USER_ROSTER",
+        "role": "INVESTIGATOR",
+        "queryPreview": "List all user accounts and emails"
+      },
+      "id": "aud-mxox94do-zjvq",
+      "timestamp": "2026-12-15T16:34:28.332Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "CHAT_QUERY",
+      "targetType": "CHAT",
+      "targetId": "chat-mxox94dl",
+      "targetLabel": "CRIME_HEATMAP (INVESTIGATOR)",
+      "details": {
+        "intent": "CRIME_HEATMAP",
+        "modelUsed": "SIPIP Role-Scoped Engine (Local Fallback, INVESTIGATOR)"
+      },
+      "id": "aud-mxox94dl-14pg",
+      "timestamp": "2026-12-15T16:34:28.329Z"
+    },
+    {
+      "actorId": "usr-citizen-01",
+      "actorName": "Sunita Sharma",
+      "actorRole": "CITIZEN",
+      "action": "CHAT_QUERY",
+      "targetType": "CHAT",
+      "targetId": "chat-mxox94d8",
+      "targetLabel": "MY_COMPLAINTS (CITIZEN)",
+      "details": {
+        "intent": "MY_COMPLAINTS",
+        "modelUsed": "SIPIP Role-Scoped Engine (Local Fallback, CITIZEN)"
+      },
+      "id": "aud-mxox94d8-hsl4",
+      "timestamp": "2026-12-15T16:34:28.316Z"
+    },
+    {
+      "actorId": "usr-citizen-01",
+      "actorName": "Sunita Sharma",
+      "actorRole": "CITIZEN",
+      "action": "CHAT_ACCESS_DENIED",
+      "targetType": "CHAT",
+      "targetId": "chat-mxox94c1",
+      "targetLabel": "Blocked CASE_DETAIL for CITIZEN",
+      "details": {
+        "intent": "CASE_DETAIL",
+        "role": "CITIZEN",
+        "queryPreview": "Show all active police cases in Sitabuldi"
+      },
+      "id": "aud-mxox94c1-ycgj",
+      "timestamp": "2026-12-15T16:34:28.273Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "CCTV_LEAD_VERIFIED",
+      "targetType": "CCTV",
+      "targetId": "cctv-001",
+      "targetLabel": "CAM-NGP-SBD-01: VERIFIED_LEAD",
+      "details": {
+        "caseId": "cas-001",
+        "verificationStatus": "VERIFIED_LEAD",
+        "notes": "Verified during unit test"
+      },
+      "id": "aud-mxox94bk-cz5h",
+      "timestamp": "2026-12-15T16:34:28.256Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "EVIDENCE_VERIFIED",
+      "targetType": "EVIDENCE",
+      "targetId": "evi-mxox94aw",
+      "targetLabel": "tamper_test_1797352468232.txt",
+      "details": {
+        "caseId": "cas-001",
+        "result": "TAMPERED_ALERT",
+        "expectedHash": "6b2f1d590208bdaecd7c64ca4272510be1f18f45b831f0dd445ffc873c4b3f8b",
+        "computedHash": "3edeb312eea2850883006339cdbf2677dd3f4638cb802be996a2618e99798b61",
+        "message": "ALERT: SHA-256 hash mismatch! File contents differ from originally recorded fingerprint."
+      },
+      "id": "aud-mxox94b7-hn69",
+      "timestamp": "2026-12-15T16:34:28.243Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "EVIDENCE_UPLOADED",
+      "targetType": "EVIDENCE",
+      "targetId": "evi-mxox94aw",
+      "targetLabel": "tamper_test_1797352468232.txt",
+      "details": {
+        "caseId": "cas-001",
+        "fileSize": 27,
+        "mimeType": "text/plain",
+        "sha256Hash": "6b2f1d590208bdaecd7c64ca4272510be1f18f45b831f0dd445ffc873c4b3f8b",
+        "captureSource": "TEST-UNIT-01",
+        "captureLocation": "Sitabuldi Test Lab",
+        "description": "Integrity tamper-detection test artifact"
+      },
+      "id": "aud-mxox94ax-nnij",
+      "timestamp": "2026-12-15T16:34:28.233Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "EVIDENCE_VERIFIED",
+      "targetType": "EVIDENCE",
+      "targetId": "evi-001",
+      "targetLabel": "sitabuldi_bata_cctv_frame_1942.jpg",
+      "details": {
+        "caseId": "cas-001",
+        "result": "PASSED",
+        "expectedHash": "8ff6be3c5a41dfad63a254e7fae67f54315222b11d640a89d859bd5978074803",
+        "computedHash": "8ff6be3c5a41dfad63a254e7fae67f54315222b11d640a89d859bd5978074803",
+        "message": "Integrity check PASSED: stored file matches original SHA-256 fingerprint (unchanged since upload)."
+      },
+      "id": "aud-mxox94am-tghy",
+      "timestamp": "2026-12-15T16:34:28.222Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "REVIEW_DECISION_RECORDED",
+      "targetType": "REVIEW",
+      "targetId": "rev-mxox94a9",
+      "targetLabel": "CONFIRMED: cmp-001 <-> cmp-005",
+      "details": {
+        "decision": "CONFIRMED",
+        "sourceComplaint": "cmp-001",
+        "matchedComplaint": "cmp-005",
+        "notes": "Identical suspect motorcycle and physical build observed in Munje Square CCTV footage."
+      },
+      "id": "aud-mxox94a9-dbcl",
+      "timestamp": "2026-12-15T16:34:28.209Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "CASE_ASSIGNED",
+      "targetType": "CASE",
+      "targetId": "cas-mxox9490",
+      "targetLabel": "CAS/2026/00008",
+      "details": {
+        "previousAssignee": "Sub-Inspector Rajesh V. Kadam",
+        "newAssignee": "ACP Milind S. Deshpande",
+        "badge": "NGP-HQ-0101"
+      },
+      "id": "aud-mxox949u-ec00",
+      "timestamp": "2026-12-15T16:34:28.194Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "STATUS_UPDATED",
+      "targetType": "CASE",
+      "targetId": "cas-mxox9490",
+      "targetLabel": "CAS/2026/00008",
+      "details": {
+        "previousStatus": "EVIDENCE_COLLECTED",
+        "newStatus": "UNDER_INVESTIGATION"
+      },
+      "id": "aud-mxox949m-utig",
+      "timestamp": "2026-12-15T16:34:28.186Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "EVIDENCE_UPLOADED",
+      "targetType": "EVIDENCE",
+      "targetId": "evi-mxox949b",
+      "targetLabel": "variety_sq_cctv_snip.jpg",
+      "details": {
+        "caseId": "cas-mxox9490",
+        "fileSize": 345120,
+        "mimeType": "image/jpeg",
+        "sha256Hash": "c936a60f2291b942decc4a4fee8a23546177ed580cb5e3a9efb2a38c49a69bf8",
+        "captureSource": "Station Evidence Upload",
+        "captureLocation": "Not specified",
+        "description": "CCTV snapshot showing suspect motorcycle speeding towards Maharajbagh."
+      },
+      "id": "aud-mxox949b-ydx3",
+      "timestamp": "2026-12-15T16:34:28.175Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "CASE_CREATED",
+      "targetType": "CASE",
+      "targetId": "cas-mxox9490",
+      "targetLabel": "CAS/2026/00008",
+      "details": {
+        "fromComplaint": "SIP/2026/00002",
+        "assignedTo": "Sub-Inspector Rajesh V. Kadam",
+        "priority": "HIGH"
+      },
+      "id": "aud-mxox9491-b6am",
+      "timestamp": "2026-12-15T16:34:28.165Z"
+    },
+    {
+      "actorId": "usr-admin-01",
+      "actorName": "ACP Milind S. Deshpande",
+      "actorRole": "ADMIN",
+      "action": "CHAT_QUERY",
+      "targetType": "CHAT",
+      "targetId": "chat-mxox0vpu",
+      "targetLabel": "USER_ROSTER (ADMIN)",
+      "details": {
+        "intent": "USER_ROSTER",
+        "modelUsed": "SIPIP Role-Scoped Engine (Local Fallback, ADMIN)"
+      },
+      "id": "aud-mxox0vpu-yvme",
+      "timestamp": "2026-12-15T16:28:03.858Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "CHAT_ACCESS_DENIED",
+      "targetType": "CHAT",
+      "targetId": "chat-mxox0vor",
+      "targetLabel": "Blocked USER_ROSTER for INVESTIGATOR",
+      "details": {
+        "intent": "USER_ROSTER",
+        "role": "INVESTIGATOR",
+        "queryPreview": "List all user accounts and emails"
+      },
+      "id": "aud-mxox0vor-c2p3",
+      "timestamp": "2026-12-15T16:28:03.819Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "CHAT_QUERY",
+      "targetType": "CHAT",
+      "targetId": "chat-mxox0vnq",
+      "targetLabel": "CRIME_HEATMAP (INVESTIGATOR)",
+      "details": {
+        "intent": "CRIME_HEATMAP",
+        "modelUsed": "SIPIP Role-Scoped Engine (Local Fallback, INVESTIGATOR)"
+      },
+      "id": "aud-mxox0vnq-iggh",
+      "timestamp": "2026-12-15T16:28:03.782Z"
+    },
+    {
+      "actorId": "usr-citizen-01",
+      "actorName": "Sunita Sharma",
+      "actorRole": "CITIZEN",
+      "action": "CHAT_QUERY",
+      "targetType": "CHAT",
+      "targetId": "chat-mxox0vlh",
+      "targetLabel": "MY_COMPLAINTS (CITIZEN)",
+      "details": {
+        "intent": "MY_COMPLAINTS",
+        "modelUsed": "SIPIP Role-Scoped Engine (Local Fallback, CITIZEN)"
+      },
+      "id": "aud-mxox0vlh-skw0",
+      "timestamp": "2026-12-15T16:28:03.701Z"
+    },
+    {
+      "actorId": "usr-citizen-01",
+      "actorName": "Sunita Sharma",
+      "actorRole": "CITIZEN",
+      "action": "CHAT_ACCESS_DENIED",
+      "targetType": "CHAT",
+      "targetId": "chat-mxox0uyn",
+      "targetLabel": "Blocked CASE_DETAIL for CITIZEN",
+      "details": {
+        "intent": "CASE_DETAIL",
+        "role": "CITIZEN",
+        "queryPreview": "Show all active police cases in Sitabuldi"
+      },
+      "id": "aud-mxox0uyn-8l1o",
+      "timestamp": "2026-12-15T16:28:02.880Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "CCTV_LEAD_VERIFIED",
+      "targetType": "CCTV",
+      "targetId": "cctv-001",
+      "targetLabel": "CAM-NGP-SBD-01: VERIFIED_LEAD",
+      "details": {
+        "caseId": "cas-001",
+        "verificationStatus": "VERIFIED_LEAD",
+        "notes": "Verified during unit test"
+      },
+      "id": "aud-mxox0uvf-5601",
+      "timestamp": "2026-12-15T16:28:02.763Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "EVIDENCE_VERIFIED",
+      "targetType": "EVIDENCE",
+      "targetId": "evi-mxox0us0",
+      "targetLabel": "tamper_test_1797352082636.txt",
+      "details": {
+        "caseId": "cas-001",
+        "result": "TAMPERED_ALERT",
+        "expectedHash": "6b2f1d590208bdaecd7c64ca4272510be1f18f45b831f0dd445ffc873c4b3f8b",
+        "computedHash": "3edeb312eea2850883006339cdbf2677dd3f4638cb802be996a2618e99798b61",
+        "message": "ALERT: SHA-256 hash mismatch! File contents differ from originally recorded fingerprint."
+      },
+      "id": "aud-mxox0utg-gimj",
+      "timestamp": "2026-12-15T16:28:02.692Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "EVIDENCE_UPLOADED",
+      "targetType": "EVIDENCE",
+      "targetId": "evi-mxox0us0",
+      "targetLabel": "tamper_test_1797352082636.txt",
+      "details": {
+        "caseId": "cas-001",
+        "fileSize": 27,
+        "mimeType": "text/plain",
+        "sha256Hash": "6b2f1d590208bdaecd7c64ca4272510be1f18f45b831f0dd445ffc873c4b3f8b",
+        "captureSource": "TEST-UNIT-01",
+        "captureLocation": "Sitabuldi Test Lab",
+        "description": "Integrity tamper-detection test artifact"
+      },
+      "id": "aud-mxox0us0-fhga",
+      "timestamp": "2026-12-15T16:28:02.640Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "EVIDENCE_VERIFIED",
+      "targetType": "EVIDENCE",
+      "targetId": "evi-001",
+      "targetLabel": "sitabuldi_bata_cctv_frame_1942.jpg",
+      "details": {
+        "caseId": "cas-001",
+        "result": "PASSED",
+        "expectedHash": "8ff6be3c5a41dfad63a254e7fae67f54315222b11d640a89d859bd5978074803",
+        "computedHash": "8ff6be3c5a41dfad63a254e7fae67f54315222b11d640a89d859bd5978074803",
+        "message": "Integrity check PASSED: stored file matches original SHA-256 fingerprint (unchanged since upload)."
+      },
+      "id": "aud-mxox0ur2-ochc",
+      "timestamp": "2026-12-15T16:28:02.606Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "REVIEW_DECISION_RECORDED",
+      "targetType": "REVIEW",
+      "targetId": "rev-mxox0ugp",
+      "targetLabel": "CONFIRMED: cmp-001 <-> cmp-005",
+      "details": {
+        "decision": "CONFIRMED",
+        "sourceComplaint": "cmp-001",
+        "matchedComplaint": "cmp-005",
+        "notes": "Identical suspect motorcycle and physical build observed in Munje Square CCTV footage."
+      },
+      "id": "aud-mxox0ugq-i4xh",
+      "timestamp": "2026-12-15T16:28:02.234Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "CASE_ASSIGNED",
+      "targetType": "CASE",
+      "targetId": "cas-mxox0u5r",
+      "targetLabel": "CAS/2026/00007",
+      "details": {
+        "previousAssignee": "Sub-Inspector Rajesh V. Kadam",
+        "newAssignee": "ACP Milind S. Deshpande",
+        "badge": "NGP-HQ-0101"
+      },
+      "id": "aud-mxox0uer-hbiw",
+      "timestamp": "2026-12-15T16:28:02.163Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "STATUS_UPDATED",
+      "targetType": "CASE",
+      "targetId": "cas-mxox0u5r",
+      "targetLabel": "CAS/2026/00007",
+      "details": {
+        "previousStatus": "EVIDENCE_COLLECTED",
+        "newStatus": "UNDER_INVESTIGATION"
+      },
+      "id": "aud-mxox0ud0-k7z4",
+      "timestamp": "2026-12-15T16:28:02.100Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "EVIDENCE_UPLOADED",
+      "targetType": "EVIDENCE",
+      "targetId": "evi-mxox0u8t",
+      "targetLabel": "variety_sq_cctv_snip.jpg",
+      "details": {
+        "caseId": "cas-mxox0u5r",
+        "fileSize": 345120,
+        "mimeType": "image/jpeg",
+        "sha256Hash": "3bd8bedccb0761a82d962b19498149060b168181b4dc047206a63d9a6e6d5f81",
+        "captureSource": "Station Evidence Upload",
+        "captureLocation": "Not specified",
+        "description": "CCTV snapshot showing suspect motorcycle speeding towards Maharajbagh."
+      },
+      "id": "aud-mxox0u8y-x7tp",
+      "timestamp": "2026-12-15T16:28:01.954Z"
+    },
+    {
+      "actorId": "usr-investigator-01",
+      "actorName": "Sub-Inspector Rajesh V. Kadam",
+      "actorRole": "INVESTIGATOR",
+      "action": "CASE_CREATED",
+      "targetType": "CASE",
+      "targetId": "cas-mxox0u5r",
+      "targetLabel": "CAS/2026/00007",
+      "details": {
+        "fromComplaint": "SIP/2026/00002",
+        "assignedTo": "Sub-Inspector Rajesh V. Kadam",
+        "priority": "HIGH"
+      },
+      "id": "aud-mxox0u66-ghnf",
+      "timestamp": "2026-12-15T16:28:01.854Z"
+    },
     {
       "actorId": "usr-admin-01",
       "actorName": "ACP Milind S. Deshpande",
