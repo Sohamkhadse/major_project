@@ -60,6 +60,8 @@ export default function CaseDetailPage() {
   // Status & Assignment updating
   const [updatingStatus, setUpdatingStatus] = useState(false);
   const [reassigning, setReassigning] = useState(false);
+  const [showSolveModal, setShowSolveModal] = useState(false);
+  const [resolutionInput, setResolutionInput] = useState("");
 
   // SQLite CCTV & Digital Evidence Integration
   const [sqliteEvidence, setSqliteEvidence] = useState<any[]>([]);
@@ -158,18 +160,23 @@ export default function CaseDetailPage() {
     }
   };
 
-  const handleUpdateStatus = async (newStatus: CaseStatus) => {
+  const handleUpdateStatus = async (newStatus: CaseStatus, resolutionNote?: string) => {
     setUpdatingStatus(true);
     try {
       const res = await fetch(`/api/cases/${caseId}/status`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: newStatus }),
+        body: JSON.stringify({
+          status: newStatus,
+          ...(resolutionNote ? { resolutionNote } : {}),
+        }),
       });
       if (!res.ok) {
         const err = await res.json();
         throw new Error(err.error || "Status update failed");
       }
+      setShowSolveModal(false);
+      setResolutionInput("");
       await refreshData();
     } catch (err: any) {
       alert(err.message);
@@ -371,21 +378,31 @@ export default function CaseDetailPage() {
                   <span className="font-mono text-xs text-slate-600 bg-[#F1EFEA] px-2 py-0.5 rounded-xs border border-[#D8D5CD]">
                     Ref Complaint: {kase.complaintNumber}
                   </span>
-                  <div className="flex items-center gap-1 bg-[#F1EFEA] px-2 py-0.5 rounded-xs border border-[#D8D5CD] text-xs font-mono text-slate-700">
+                  <div className="flex items-center gap-1.5 bg-[#F1EFEA] px-2 py-0.5 rounded-xs border border-[#D8D5CD] text-xs font-mono text-slate-700">
                     <span>IO:</span>
-                    <select
-                      value={kase.assignedToId || ""}
-                      disabled={reassigning || investigators.length === 0}
-                      onChange={(e) => handleReassignIo(e.target.value)}
-                      className="bg-transparent font-semibold text-slate-900 focus:outline-none cursor-pointer"
-                    >
-                      {!kase.assignedToId && <option value="">Unassigned</option>}
-                      {investigators.map((inv) => (
-                        <option key={inv.id} value={inv.id}>
-                          {inv.name} ({inv.badgeNumber || inv.role})
-                        </option>
-                      ))}
-                    </select>
+                    {currentUser?.role === "ADMIN" ? (
+                      <select
+                        value={kase.assignedToId || ""}
+                        disabled={reassigning || investigators.length === 0}
+                        onChange={(e) => handleReassignIo(e.target.value)}
+                        className="bg-transparent font-semibold text-slate-900 focus:outline-none cursor-pointer"
+                      >
+                        {!kase.assignedToId && <option value="">Unassigned</option>}
+                        {investigators.map((inv) => (
+                          <option key={inv.id} value={inv.id}>
+                            {inv.name} ({inv.badgeNumber || inv.role})
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <span className="font-semibold text-slate-900">
+                        {kase.assignedToName || "Unassigned"}
+                        {kase.assignedToId === currentUser?.id ? " (You)" : ""}
+                        <span className="ml-1.5 text-[10px] font-normal text-slate-500">
+                          [Admin Assigns]
+                        </span>
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -433,6 +450,21 @@ export default function CaseDetailPage() {
                   </button>
 
                   <button
+                    disabled={updatingStatus || kase.status === "SOLVED"}
+                    onClick={() => {
+                      setResolutionInput(kase.resolutionNote || "");
+                      setShowSolveModal(true);
+                    }}
+                    className={`px-2.5 py-1 text-[11px] font-mono rounded-xs border transition-colors ${
+                      kase.status === "SOLVED"
+                        ? "bg-emerald-700 border-emerald-800 text-white font-bold"
+                        : "bg-emerald-50 border-emerald-400 hover:bg-emerald-700 hover:text-white text-emerald-900 font-semibold"
+                    }`}
+                  >
+                    {kase.status === "SOLVED" ? "✓ Case Solved" : "Forward as Solved"}
+                  </button>
+
+                  <button
                     disabled={updatingStatus || kase.status === "CLOSED"}
                     onClick={() => handleUpdateStatus("CLOSED")}
                     className={`px-2.5 py-1 text-[11px] font-mono rounded-xs border transition-colors ${
@@ -447,6 +479,59 @@ export default function CaseDetailPage() {
               </div>
             </div>
 
+            {/* Forward as Solved Inline Modal */}
+            {showSolveModal && (
+              <div className="mt-4 p-4 bg-emerald-50/70 border border-emerald-400 rounded-xs space-y-3 text-xs">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="font-mono text-[10px] uppercase font-bold text-emerald-900">
+                      Resolve &amp; Forward Case Status
+                    </div>
+                    <h3 className="font-serif text-sm font-bold text-slate-900">
+                      Mark Case Solved (Updates Admin &amp; Citizen Portal)
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowSolveModal(false)}
+                    className="text-slate-600 hover:text-slate-900 font-mono"
+                  >
+                    ✕
+                  </button>
+                </div>
+                <textarea
+                  rows={2}
+                  value={resolutionInput}
+                  onChange={(e) => setResolutionInput(e.target.value)}
+                  placeholder="Enter final resolution note visible to Admin & Complainant (e.g., Suspect apprehended / recovered property handed over)..."
+                  className="w-full p-2 border border-emerald-300 rounded-xs bg-white text-slate-900"
+                />
+                <div className="flex justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowSolveModal(false)}
+                    className="px-3 py-1 bg-white border border-[#D8D5CD] rounded-xs"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    disabled={updatingStatus}
+                    onClick={() =>
+                      handleUpdateStatus(
+                        "SOLVED",
+                        resolutionInput.trim() ||
+                          "Investigation completed and forwarded as Solved."
+                      )
+                    }
+                    className="px-4 py-1 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold rounded-xs"
+                  >
+                    {updatingStatus ? "Forwarding..." : "Confirm Solved & Forward"}
+                  </button>
+                </div>
+              </div>
+            )}
+
             {/* Case Summary Header */}
             <div className="pt-3 text-xs text-slate-700 font-sans leading-relaxed">
               <strong className="text-slate-900 font-mono text-[11px] uppercase mr-1">
@@ -454,6 +539,23 @@ export default function CaseDetailPage() {
               </strong>
               {kase.summary}
             </div>
+
+            {(kase.status === "SOLVED" || kase.resolutionNote) && (
+              <div className="mt-3 p-3 bg-emerald-50 border border-emerald-300 rounded-xs text-xs text-emerald-950">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase font-bold text-emerald-800">
+                  <span>Case Resolution Forwarded (Visible to Admin &amp; Citizen)</span>
+                  {kase.solvedAt && (
+                    <span>
+                      {new Date(kase.solvedAt).toLocaleString()}
+                      {kase.solvedByName ? ` • ${kase.solvedByName}` : ""}
+                    </span>
+                  )}
+                </div>
+                <div className="mt-1 font-sans text-slate-900">
+                  {kase.resolutionNote || "Case marked as SOLVED by investigating officer."}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Dossier Tabs */}

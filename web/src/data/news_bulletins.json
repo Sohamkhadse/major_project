@@ -1,0 +1,100 @@
+[
+  {
+    "id": "NEWS-2026-01",
+    "title": "Cyber Crime Wing Warning: Fake Traffic Challan & Banking APK Scams on WhatsApp",
+    "summary": "Citizens across Nagpur are cautioned not to click or install '.apk' files disguised as e-Challan notices, courier updates, or bank KYC warnings.",
+    "body": "The Nagpur Cyber Crime Cell has observed a surge in fraudulent WhatsApp messages carrying APK installer links pretending to be RTO traffic challans or electricity disconnection notices. Installing an unknown APK grants remote access to SMS/OTP messages, leading to unauthorized UPI and bank transfers. Citizens who accidentally install suspicious files should disconnect mobile data immediately, uninstall the app, and call the National Cyber Helpline 1930 or file an electronic report on SIPIP.",
+    "category": "CYBER_ADVISORY",
+    "severity": "URGENT",
+    "station": "Nagpur Cyber Cell",
+    "publishedAt": "2026-12-16T09:00:00+05:30",
+    "author": "Cyber Intelligence Desk",
+    "helpline": "1930 (Cyber Helpline)",
+    "precautions": [
+      "Never install any .apk file received via WhatsApp, Telegram, or SMS.",
+      "Verify traffic challans only on official parivahan.gov.in portals.",
+      "Report financial fraud within the golden hour by dialing 1930."
+    ]
+  },
+  {
+    "id": "NEWS-2026-02",
+    "title": "Sitabuldi & Variety Square Evening Beat Patrol Intensified for Festive Shopping Hours",
+    "summary": "Additional foot-patrol units and anti-chain-snatching squads deployed between 17:30 hrs and 22:30 hrs around Main Road and Munje Square.",
+    "body": "To curb evening two-wheeler snatching and pickpocketing in busy commercial stretches, Sitabuldi Police Station has increased uniformed and plainclothes patrol teams around Variety Square, Bata Chowk, and Mor Bhavan bus terminus. Citizens are encouraged to keep handbags zipped, avoid walking close to the carriageway with phones exposed, and use the Community Crime Hotspot Map to check area-wise alerts.",
+    "category": "SAFETY_ALERT",
+    "severity": "ADVISORY",
+    "station": "Sitabuldi",
+    "publishedAt": "2026-12-15T18:15:00+05:30",
+    "author": "Sitabuldi Station House",
+    "helpline": "112 (Emergency Patrol)",
+    "precautions": [
+      "Walk facing oncoming traffic along busy market footpaths.",
+      "Store valuable jewelry securely during crowded evening hours.",
+      "Note down partial number plates or bike colours if you witness any incident."
+    ]
+  },
+  {
+    "id": "NEWS-2026-03",
+    "title": "Traffic Diversion Notice: Wardha Road & Ajni Square Metro Feeder Maintenance",
+    "summary": "One-way slow-lane diversion scheduled between 11:00 hrs and 16:00 hrs this week near Ajni Square; commuters advised to use alternate feeder lanes.",
+    "body": "Nagpur Traffic Police announces planned daytime lane channelization near Ajni Square Metro Station for road surface repairs. Heavy commercial vehicles are diverted via Ring Road between 11:00 hrs and 16:00 hrs. Ambulances and emergency services retain unobstructed priority passage.",
+    "category": "TRAFFIC",
+    "severity": "INFO",
+    "station": "Traffic Control HQ",
+    "publishedAt": "2026-12-14T11:30:00+05:30",
+    "author": "Traffic Control Room",
+    "helpline": "1095 / 112",
+    "precautions": [
+      "Allow 15 extra minutes during afternoon commutes along Wardha Road.",
+      "Follow temporary cones and traffic warden hand signals."
+    ]
+  },
+  {
+    "id": "NEWS-2026-04",
+    "title": "Public Handover Camp: 48 Recovered Two-Wheelers & Mobile Phones Returned in Dharampeth Zone",
+    "summary": "Under Operation Muskaan & Property Recovery Drive, verified owners received recovered vehicles and smartphones after court-ordered release.",
+    "body": "Dharampeth and Sadar investigation teams traced 48 stolen two-wheelers and lost mobile handsets by cross-linking complaint modus operandi records and municipal CCTV footage. Citizens who file structured complaints with accurate vehicle registration numbers and IMEI numbers significantly speed up automated recovery matching.",
+    "category": "PRESS_RELEASE",
+    "severity": "INFO",
+    "station": "Dharampeth",
+    "publishedAt": "2026-12-13T15:00:00+05:30",
+    "author": "Public Relations Unit",
+    "helpline": "0712-2561222",
+    "precautions": [
+      "Always include exact vehicle registration number or 15-digit IMEI when filing a complaint.",
+      "Preserve original purchase invoices for faster verification during property handover."
+    ]
+  },
+  {
+    "id": "NEWS-2026-05",
+    "title": "Senior Citizen & Women Safety Desk: 24x7 Damini Squad & Helpline 1091 Outreach",
+    "summary": "Citizens residing alone or commuting late can register for periodic beat check-ins and immediate Damini Squad assistance across all Nagpur circles.",
+    "body": "Nagpur City Police reminds residents that the Women Helpline (1091) and Emergency Response (112) operate 24x7 with GPS-dispatched Damini patrol vans stationed near college zones, Dharampeth, Sadar, and railway exits. Senior citizens can also request neighborhood beat verification visits through their local station.",
+    "category": "COMMUNITY",
+    "severity": "INFO",
+    "station": "Nagpur Police HQ",
+    "publishedAt": "2026-12-12T10:00:00+05:30",
+    "author": "Community Policing Cell",
+    "helpline": "1091 (Women) / 112",
+    "precautions": [
+      "Save 112 and 1091 on speed dial on all family phones.",
+      "Share live ride details with trusted contacts during late-night travel."
+    ]
+  },
+  {
+    "id": "NEWS-2026-06",
+    "title": "How to File Accurate Complaints Using Hinglish, Hindi, or Marathi on SIPIP",
+    "summary": "Citizens can type incidents naturally in English, Hinglish, Hindi, or Marathi and let the Smart Complaint Assistant structure key details before submission.",
+    "body": "To make online complaint drafting accessible to every resident, SIPIP accepts natural language narratives in English, Hinglish, Hindi, and Marathi. The assistant identifies the incident category, locality, and time window and highlights any missing details such as vehicle registration numbers before you review and submit your official record.",
+    "category": "COMMUNITY",
+    "severity": "INFO",
+    "station": "Citizen Facilitation Desk",
+    "publishedAt": "2026-12-10T12:00:00+05:30",
+    "author": "SIPIP Citizen Services",
+    "helpline": "112",
+    "precautions": [
+      "Carefully verify all AI-extracted fields before clicking Approve & Submit.",
+      "Keep your generated SIP/2026/NNNNN reference number to track updates."
+    ]
+  }
+]

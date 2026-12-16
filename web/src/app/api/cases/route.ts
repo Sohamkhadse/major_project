@@ -42,9 +42,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (assignedToId && auth.user.role !== "ADMIN") {
+      return NextResponse.json(
+        { error: "Only ADMIN officers can assign cases to investigators" },
+        { status: 403 }
+      );
+    }
+
     const newCase = await createCaseFromComplaint({
       complaintId,
-      assignedToId: assignedToId || auth.user.userId,
+      assignedToId: auth.user.role === "ADMIN" ? assignedToId || undefined : undefined,
       priority: priority || "MEDIUM",
       summary: summary.trim(),
       actor: {

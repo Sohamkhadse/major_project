@@ -28,10 +28,20 @@ export default function EvaluationPage() {
     async function loadData() {
       try {
         const userRes = await fetch("/api/auth/me");
-        if (userRes.ok) {
-          const userData = await userRes.json();
-          setCurrentUser(userData.user);
+        if (!userRes.ok) {
+          router.push("/login");
+          return;
         }
+        const userData = await userRes.json();
+        if (userData.user.role === "CITIZEN") {
+          router.push("/citizen/file-complaint");
+          return;
+        }
+        if (userData.user.role !== "ADMIN") {
+          router.push("/investigator/cases");
+          return;
+        }
+        setCurrentUser(userData.user);
 
         const res = await fetch("/api/evaluation");
         if (res.ok) {

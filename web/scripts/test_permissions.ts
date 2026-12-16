@@ -82,10 +82,10 @@ async function testRoleAuthorizationMatrix() {
     "Citizen forbidden from user management (403)"
   );
 
-  // Investigator attempting admin action
+  // Investigator attempting admin action (user management or case assignment)
   assert(
     simulateRouteAccess("INVESTIGATOR", ["ADMIN"]).status === 403,
-    "Investigator forbidden from admin user management (403)"
+    "Investigator forbidden from admin user management and case assignment (403)"
   );
 
   // Investigator allowed on case actions
@@ -168,7 +168,24 @@ async function testCaseLifecycleAndAuditLogging() {
   assert(statusLog !== undefined, "Audit log recorded status transition");
   assert(statusLog?.details.newStatus === "UNDER_INVESTIGATION", "Audit log captured newStatus");
 
-  // 4. Assign Case to Admin
+  // 4. Mark case SOLVED with resolution note & verify Admin/Citizen visibility fields
+  const solvedCase = await updateCaseStatus({
+    caseId: newCase.id,
+    status: "SOLVED",
+    resolutionNote: "Stolen gold chain recovered and suspect detained.",
+    actor: {
+      id: investigator.id,
+      name: investigator.name,
+      role: investigator.role,
+    },
+  });
+  assert(solvedCase.status === "SOLVED", "Case status transitioned to SOLVED");
+  assert(
+    solvedCase.resolutionNote === "Stolen gold chain recovered and suspect detained.",
+    "Case resolutionNote saved for Admin and Citizen portal"
+  );
+
+  // 5. Assign Case to Admin
   const admin = (await getUserByEmail("admin@sipip.demo"))!;
   const reAssignedCase = await assignCase({
     caseId: newCase.id,
@@ -352,6 +369,24 @@ async function testEvidenceIntegrityCctvAndTimeline() {
     user: { userId: admin.id, name: admin.name, role: admin.role, station: admin.station },
   });
   assert(adminRoster.rbacBlocked === false && adminRoster.reply.includes("INVESTIGATOR"), "Chatbot grants Admin access to departmental user roster");
+
+  const citEvalBlocked = await processRoleAwareChat({
+    message: "Show system benchmark evaluation metrics",
+    history: [],
+    user: { userId: citizen.id, name: citizen.name, role: citizen.role, station: citizen.station },
+  });
+  assert(citEvalBlocked.rbacBlocked === true, "Chatbot blocks Citizen from Admin-only Evaluation metrics");
+
+  const citHeatmap = await processRoleAwareChat({
+    message: "Which area has the highest crime hotspot map?",
+    history: [],
+    user: { userId: citizen.id, name: citizen.name, role: citizen.role, station: citizen.station },
+  });
+  assert(
+    citHeatmap.rbacBlocked === false &&
+      citHeatmap.citations.some((c) => c.href === "/citizen/crime-map"),
+    "Chatbot grants Citizen access to Crime Hotspot Map"
+  );
 }
 
 async function run() {

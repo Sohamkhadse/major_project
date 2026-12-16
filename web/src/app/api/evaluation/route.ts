@@ -5,7 +5,7 @@ import { runLocalBenchmark } from "@/lib/benchmark-evaluator";
 import { getEvidenceIntegrityStats } from "@/lib/db";
 
 export async function GET(req: NextRequest) {
-  const auth = await authenticateRequest(req);
+  const auth = await authenticateRequest(req, ["ADMIN"]);
   if (auth.error) return auth.error;
 
   const integrityStats = await getEvidenceIntegrityStats();

@@ -6,7 +6,8 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await authenticateRequest(req, ["INVESTIGATOR", "ADMIN"]);
+  // Only ADMIN can assign or reassign cases to investigators
+  const auth = await authenticateRequest(req, ["ADMIN"]);
   if (auth.error) return auth.error;
 
   try {

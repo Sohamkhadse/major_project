@@ -27,6 +27,8 @@ export default function InvestigatorComplaintsPage() {
   const [convertingComplaint, setConvertingComplaint] = useState<Complaint | null>(null);
   const [priority, setPriority] = useState<CasePriority>("MEDIUM");
   const [summary, setSummary] = useState("");
+  const [assignedToId, setAssignedToId] = useState("");
+  const [investigators, setInvestigators] = useState<any[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -54,6 +56,17 @@ export default function InvestigatorComplaintsPage() {
         if (res.ok) {
           const data = await res.json();
           setComplaints(data.complaints || []);
+        }
+
+        if (userData.user.role === "ADMIN") {
+          const usersRes = await fetch("/api/users");
+          if (usersRes.ok) {
+            const uData = await usersRes.json();
+            const officers = (uData.users || []).filter(
+              (u: any) => u.role === "INVESTIGATOR" || u.role === "ADMIN"
+            );
+            setInvestigators(officers);
+          }
         }
       } catch (err) {
         console.error("Failed to load complaints:", err);
@@ -126,7 +139,7 @@ export default function InvestigatorComplaintsPage() {
           complaintId: convertingComplaint.id,
           priority,
           summary,
-          assignedToId: currentUser.id,
+          ...(currentUser?.role === "ADMIN" && assignedToId ? { assignedToId } : {}),
         }),
       });
 
@@ -501,9 +514,39 @@ export default function InvestigatorComplaintsPage() {
                     />
                   </div>
 
+                  {currentUser?.role === "ADMIN" && (
+                    <div>
+                      <label className="block text-slate-700 font-mono text-[11px] font-semibold uppercase mb-1">
+                        Assign Investigating Officer (Admin Only)
+                      </label>
+                      <select
+                        value={assignedToId}
+                        onChange={(e) => setAssignedToId(e.target.value)}
+                        className="w-full p-2 border border-[#D8D5CD] rounded-xs bg-[#FAF9F6] text-slate-900 focus:bg-white focus:outline-none"
+                      >
+                        <option value="">Unassigned (Assign Later)</option>
+                        {investigators.map((inv) => (
+                          <option key={inv.id} value={inv.id}>
+                            {inv.name} ({inv.badgeNumber || inv.role})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+
                   <div className="pt-2 border-t border-[#E8E5DE] flex items-center justify-between">
                     <span className="text-[10px] font-mono text-slate-500">
-                      Investigating Officer: <strong>{currentUser?.name}</strong>
+                      {currentUser?.role === "ADMIN" ? (
+                        <>
+                          Assigned IO:{" "}
+                          <strong>
+                            {investigators.find((i) => i.id === assignedToId)?.name ||
+                              "Unassigned"}
+                          </strong>
+                        </>
+                      ) : (
+                        <>Created as Unassigned (Admin assigns Investigating Officer)</>
+                      )}
                     </span>
 
                     <div className="flex gap-2">

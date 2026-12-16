@@ -91,12 +91,20 @@ export const Header: React.FC<HeaderProps> = ({ user }) => {
               </button>
             </div>
           ) : (
-            <Link
-              href="/login"
-              className="px-3 py-1 text-xs font-medium bg-[#8C733E] hover:bg-[#786234] text-white rounded-sm border border-[#A38647]"
-            >
-              Staff & Citizen Login
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                href="/login"
+                className="px-3 py-1 text-xs font-medium bg-[#8C733E] hover:bg-[#786234] text-white rounded-sm border border-[#A38647]"
+              >
+                Staff &amp; Citizen Login
+              </Link>
+              <Link
+                href="/register"
+                className="px-3 py-1 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-sm border border-slate-600"
+              >
+                Register
+              </Link>
+            </div>
           )}
         </div>
       </div>

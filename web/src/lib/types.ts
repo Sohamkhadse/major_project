@@ -64,6 +64,11 @@ export interface Complaint {
   finalStructured: StructuredDraft;
   status: ComplaintStatus;
   caseId?: string;
+  linkedCaseNumber?: string;
+  linkedCaseStatus?: CaseStatus;
+  linkedCaseResolutionNote?: string;
+  linkedCaseSolvedAt?: string;
+  linkedCaseSolvedByName?: string;
   embedding?: number[];
   createdAt: string;
   updatedAt: string;
@@ -75,6 +80,7 @@ export type CaseStatus =
   | "UNDER_INVESTIGATION"
   | "EVIDENCE_COLLECTED"
   | "CHARGESHEET_FILED"
+  | "SOLVED"
   | "CLOSED";
 
 export type CasePriority = "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
@@ -91,6 +97,9 @@ export interface Case {
   station: string;
   incidentType: IncidentType;
   summary: string;
+  resolutionNote?: string;
+  solvedAt?: string;
+  solvedByName?: string;
   createdAt: string;
   updatedAt: string;
 }

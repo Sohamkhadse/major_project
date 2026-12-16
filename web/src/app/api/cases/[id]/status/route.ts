@@ -8,6 +8,7 @@ const VALID_STATUSES: CaseStatus[] = [
   "UNDER_INVESTIGATION",
   "EVIDENCE_COLLECTED",
   "CHARGESHEET_FILED",
+  "SOLVED",
   "CLOSED",
 ];
 
@@ -21,7 +22,7 @@ export async function PATCH(
   try {
     const { id } = await params;
     const body = await req.json();
-    const { status } = body;
+    const { status, resolutionNote } = body;
 
     if (!status || !VALID_STATUSES.includes(status)) {
       return NextResponse.json(
@@ -33,6 +34,7 @@ export async function PATCH(
     const updatedCase = await updateCaseStatus({
       caseId: id,
       status,
+      resolutionNote: typeof resolutionNote === "string" ? resolutionNote : undefined,
       actor: {
         id: auth.user.userId,
         name: auth.user.name,

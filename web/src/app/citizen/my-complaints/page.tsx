@@ -134,9 +134,15 @@ export default function MyComplaintsPage() {
                         </td>
                         <td>
                           {c.caseId ? (
-                            <span className="text-[11px] font-mono text-indigo-700 font-semibold bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded-xs">
-                              Case Assigned
-                            </span>
+                            <div className="space-y-1">
+                              <div className="font-mono text-[10px] font-semibold text-slate-700">
+                                {c.linkedCaseNumber || "Case Linked"}
+                              </div>
+                              <StatusStamp
+                                status={c.linkedCaseStatus || "REGISTERED"}
+                                type="case"
+                              />
+                            </div>
                           ) : (
                             <span className="text-[10px] font-mono text-slate-400">
                               Under Station Review
@@ -181,12 +187,56 @@ export default function MyComplaintsPage() {
                 </div>
 
                 <div className="p-5 space-y-4 text-xs font-sans">
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <StatusStamp status={selectedComplaint.status} type="complaint" />
+                    {selectedComplaint.linkedCaseStatus && (
+                      <StatusStamp status={selectedComplaint.linkedCaseStatus} type="case" />
+                    )}
                     <span className="text-slate-600 font-mono">
                       Station: <strong>{selectedComplaint.station}</strong>
                     </span>
                   </div>
+
+                  {selectedComplaint.caseId && (
+                    <div
+                      className={`p-3 rounded-xs border text-xs ${
+                        selectedComplaint.linkedCaseStatus === "SOLVED" ||
+                        selectedComplaint.linkedCaseStatus === "CLOSED"
+                          ? "bg-emerald-50 border-emerald-400 text-emerald-950"
+                          : "bg-[#FBF8F1] border-[#8C733E]/40 text-slate-800"
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase font-bold">
+                        <span>
+                          Case Progress ({selectedComplaint.linkedCaseNumber || selectedComplaint.caseId})
+                        </span>
+                        <span>
+                          Stage:{" "}
+                          {(selectedComplaint.linkedCaseStatus || "REGISTERED").replace(/_/g, " ")}
+                        </span>
+                      </div>
+                      {selectedComplaint.linkedCaseResolutionNote ? (
+                        <div className="mt-1.5 text-slate-900">
+                          <strong>Official Resolution Update:</strong>{" "}
+                          {selectedComplaint.linkedCaseResolutionNote}
+                          {selectedComplaint.linkedCaseSolvedByName && (
+                            <div className="text-[10px] font-mono text-emerald-800 mt-1">
+                              Updated by {selectedComplaint.linkedCaseSolvedByName}
+                              {selectedComplaint.linkedCaseSolvedAt
+                                ? ` on ${new Date(
+                                    selectedComplaint.linkedCaseSolvedAt
+                                  ).toLocaleString()}`
+                                : ""}
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <div className="mt-1 text-[11px] text-slate-600">
+                          Your complaint has been converted into an active police dossier. Live stage updates will appear here automatically.
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   <div>
                     <span className="font-mono text-[10px] uppercase font-bold text-slate-500 block mb-1">

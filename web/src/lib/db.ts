@@ -1037,6 +1037,7 @@ export async function createCaseFromComplaint(params: {
 export async function updateCaseStatus(params: {
   caseId: string;
   status: CaseStatus;
+  resolutionNote?: string;
   actor: { id: string; name: string; role: any };
 }): Promise<Case> {
   await ensureDb();
@@ -1045,8 +1046,21 @@ export async function updateCaseStatus(params: {
   if (!kase) throw new Error("Case not found");
 
   const prevStatus = kase.status;
+  const now = new Date().toISOString();
   kase.status = params.status;
-  kase.updatedAt = new Date().toISOString();
+  kase.updatedAt = now;
+
+  if (params.resolutionNote && params.resolutionNote.trim()) {
+    kase.resolutionNote = params.resolutionNote.trim();
+  }
+  if (params.status === "SOLVED" || params.status === "CLOSED") {
+    kase.solvedAt = kase.solvedAt || now;
+    kase.solvedByName = kase.solvedByName || params.actor.name;
+    if (params.status === "SOLVED") {
+      kase.solvedAt = now;
+      kase.solvedByName = params.actor.name;
+    }
+  }
 
   await logAudit({
     actorId: params.actor.id,
@@ -1059,6 +1073,7 @@ export async function updateCaseStatus(params: {
     details: {
       previousStatus: prevStatus,
       newStatus: params.status,
+      ...(kase.resolutionNote ? { resolutionNote: kase.resolutionNote } : {}),
     },
   });
 

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { authenticateRequest } from "@/lib/auth";
-import { createComplaint, listComplaints, logAudit } from "@/lib/db";
+import { createComplaint, listCases, listComplaints, logAudit } from "@/lib/db";
 import { getEmbedding } from "@/lib/ai-client";
 
 export async function GET(req: NextRequest) {
@@ -19,15 +19,32 @@ export async function GET(req: NextRequest) {
     citizenFilter = auth.user.userId;
   }
 
-  const complaints = await listComplaints({
-    citizenId: citizenFilter,
-    station,
-    status,
-    incidentType,
-    search,
+  const [complaints, allCases] = await Promise.all([
+    listComplaints({
+      citizenId: citizenFilter,
+      station,
+      status,
+      incidentType,
+      search,
+    }),
+    listCases(),
+  ]);
+
+  const caseById = new Map(allCases.map((k) => [k.id, k]));
+  const enrichedComplaints = complaints.map((c) => {
+    const linked = c.caseId ? caseById.get(c.caseId) : undefined;
+    if (!linked) return c;
+    return {
+      ...c,
+      linkedCaseNumber: linked.caseNumber,
+      linkedCaseStatus: linked.status,
+      linkedCaseResolutionNote: linked.resolutionNote,
+      linkedCaseSolvedAt: linked.solvedAt,
+      linkedCaseSolvedByName: linked.solvedByName,
+    };
   });
 
-  return NextResponse.json({ complaints });
+  return NextResponse.json({ complaints: enrichedComplaints });
 }
 
 export async function POST(req: NextRequest) {

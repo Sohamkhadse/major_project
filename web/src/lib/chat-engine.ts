@@ -175,7 +175,13 @@ function localSynthesizeReply(params: {
     } else {
       lines.push(`**Your Filed Complaints (${cmps.length} record(s)):**`);
       for (const c of cmps.slice(0, 5)) {
-        lines.push(`• **${c.complaintNumber}** — \`${c.incidentType}\` at ${c.location} | \`${c.status}\``);
+        const caseTag = c.linkedCaseStatus
+          ? ` → Case \`${c.linkedCaseNumber || c.caseId}\`: **${c.linkedCaseStatus}**`
+          : "";
+        const resNote = c.linkedCaseResolutionNote
+          ? ` — _${c.linkedCaseResolutionNote}_`
+          : "";
+        lines.push(`• **${c.complaintNumber}** — \`${c.incidentType}\` at ${c.location} | \`${c.status}\`${caseTag}${resNote}`);
       }
     }
   } else if (intent === "AUDIT_TRAIL" && groundedContext.auditLogs) {
@@ -250,7 +256,7 @@ export async function processRoleAwareChat(params: {
     const citizenForbidden: ChatIntent[] = [
       "USER_ROSTER",
       "AUDIT_TRAIL",
-      "CRIME_HEATMAP",
+      "EVALUATION",
       "CCTV_SEARCH",
       "CASE_DETAIL",
       "EVIDENCE_INTEGRITY",
@@ -258,10 +264,11 @@ export async function processRoleAwareChat(params: {
     ];
     if (citizenForbidden.includes(intent)) {
       blockedNotice =
-        `[403 RBAC — CITIZEN CLEARANCE]\nAccess denied: Your account (**${user.name}**, role \`CITIZEN\`) is not authorized to query police case dossiers, CCTV surveillance feeds, crime heatmaps, other citizens' complaints, user rosters, or forensic audit logs.\n\n**Permitted Citizen Actions:**\n• Check the status of your own submitted complaints\n• Draft and structure a new complaint (English, Hinglish, Hindi, or Marathi)\n• Review public evaluation benchmark metrics`;
+        `[403 RBAC — CITIZEN CLEARANCE]\nAccess denied: Your account (**${user.name}**, role \`CITIZEN\`) is not authorized to query police case dossiers, CCTV surveillance feeds, other citizens' complaints, evaluation metrics, user rosters, or forensic audit logs.\n\n**Permitted Citizen Actions:**\n• Check the status of your own submitted complaints\n• Draft and structure a new complaint (English, Hinglish, Hindi, or Marathi)\n• View public Crime Hotspot Map zones and Police News advisories`;
       citations.push(
         { label: "My Submitted Records", href: "/citizen/my-complaints" },
-        { label: "Draft & File Complaint", href: "/citizen/file-complaint" }
+        { label: "Crime Hotspot Map", href: "/citizen/crime-map" },
+        { label: "Police News & Alerts", href: "/citizen/news" }
       );
     }
   } else if (role === "INVESTIGATOR") {
@@ -269,9 +276,9 @@ export async function processRoleAwareChat(params: {
       blockedNotice =
         `[403 RBAC — ADMIN CLEARANCE REQUIRED]\nAccess denied: User credential provisioning and departmental account rosters are restricted strictly to **ADMIN** (ACP / HQ) personnel. Your current clearance is \`INVESTIGATOR\`.`;
       citations.push({ label: "Active Case Dossiers", href: "/investigator/cases" });
-    } else if (intent === "AUDIT_TRAIL") {
+    } else if (intent === "AUDIT_TRAIL" || intent === "EVALUATION") {
       blockedNotice =
-        `[403 RBAC — ADMIN CLEARANCE REQUIRED]\nAccess denied: The Central System Audit Ledger governance view is restricted to **ADMIN** personnel. As an **INVESTIGATOR**, you can inspect action audit trails within individual Case Dossiers.`;
+        `[403 RBAC — ADMIN CLEARANCE REQUIRED]\nAccess denied: Departmental Intelligence & Evaluation Metrics and the Central System Audit Ledger are restricted to **ADMIN** personnel. Your current clearance is \`INVESTIGATOR\`.`;
       citations.push({ label: "Active Case Dossiers", href: "/investigator/cases" });
     }
   }
@@ -328,7 +335,10 @@ export async function processRoleAwareChat(params: {
       topZone: hm.topZone,
       stations: hm.stations,
     };
-    citations.push({ label: "Open GIS Crime Heat Map", href: "/investigator/crime-map" });
+    citations.push({
+      label: "Open GIS Crime Heat Map",
+      href: role === "CITIZEN" ? "/citizen/crime-map" : "/investigator/crime-map",
+    });
   } else if (intent === "CCTV_SEARCH") {
     // Strip filler words for cleaner keyword retrieval
     const cleaned = message
@@ -372,15 +382,29 @@ export async function processRoleAwareChat(params: {
     groundedContext.integrityStats = await getEvidenceIntegrityStats();
     citations.push(
       { label: "Active Case Dossiers", href: "/investigator/cases" },
-      { label: "Evaluation & Audit Metrics", href: "/evaluation" }
+      ...(role === "ADMIN"
+        ? [{ label: "Evaluation & Audit Metrics", href: "/evaluation" }]
+        : [])
     );
   } else if (intent === "COMPLAINT_DRAFT") {
     const draft = await extractComplaintDraft(message);
     groundedContext.extractedDraft = draft;
     citations.push({ label: "Open Smart Complaint Assistant", href: "/citizen/file-complaint" });
   } else if (intent === "MY_COMPLAINTS") {
-    const own = await listComplaints({ citizenId: user.userId });
-    groundedContext.ownComplaints = own.slice(0, 6);
+    const [own, allCases] = await Promise.all([
+      listComplaints({ citizenId: user.userId }),
+      listCases(),
+    ]);
+    const caseById = new Map(allCases.map((k) => [k.id, k]));
+    groundedContext.ownComplaints = own.slice(0, 6).map((c) => {
+      const k = c.caseId ? caseById.get(c.caseId) : undefined;
+      return {
+        ...c,
+        linkedCaseNumber: k?.caseNumber,
+        linkedCaseStatus: k?.status,
+        linkedCaseResolutionNote: k?.resolutionNote,
+      };
+    });
     citations.push({ label: "View My Submitted Records", href: "/citizen/my-complaints" });
   } else if (intent === "AUDIT_TRAIL") {
     groundedContext.auditLogs = await getAuditLogs({ limit: 15 });
@@ -408,7 +432,9 @@ export async function processRoleAwareChat(params: {
       groundedContext.overview = { ownComplaintCount: own.length };
       citations.push(
         { label: "Draft & File Complaint", href: "/citizen/file-complaint" },
-        { label: "My Submitted Records", href: "/citizen/my-complaints" }
+        { label: "My Submitted Records", href: "/citizen/my-complaints" },
+        { label: "Crime Hotspot Map", href: "/citizen/crime-map" },
+        { label: "Police News & Alerts", href: "/citizen/news" }
       );
     } else {
       const [cmps, cases, cctv, users] = await Promise.all([

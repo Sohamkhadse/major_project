@@ -18,6 +18,7 @@ export default function InvestigatorCasesPage() {
   const [loading, setLoading] = useState(true);
 
   // Filters
+  const [assignmentScope, setAssignmentScope] = useState<"ALL" | "MINE" | "UNASSIGNED">("ALL");
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [priorityFilter, setPriorityFilter] = useState("ALL");
   const [stationFilter, setStationFilter] = useState("ALL");
@@ -52,8 +53,13 @@ export default function InvestigatorCasesPage() {
     loadData();
   }, [router]);
 
+  const assignedToMeCount = cases.filter((c) => c.assignedToId === currentUser?.id).length;
+  const unassignedCount = cases.filter((c) => !c.assignedToId).length;
+
   // Apply filters
   const filteredCases = cases.filter((c) => {
+    if (assignmentScope === "MINE" && c.assignedToId !== currentUser?.id) return false;
+    if (assignmentScope === "UNASSIGNED" && c.assignedToId) return false;
     if (statusFilter !== "ALL" && c.status !== statusFilter) return false;
     if (priorityFilter !== "ALL" && c.priority !== priorityFilter) return false;
     if (stationFilter !== "ALL" && !c.station.toLowerCase().includes(stationFilter.toLowerCase())) return false;
@@ -116,6 +122,52 @@ export default function InvestigatorCasesPage() {
             </div>
           </div>
 
+          {/* Assignment Scope Toggle: All Cases vs Assigned to Me */}
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex bg-white border border-[#D8D5CD] rounded-xs p-1 gap-1 text-xs">
+              <button
+                type="button"
+                onClick={() => setAssignmentScope("ALL")}
+                className={`px-3 py-1.5 font-mono rounded-xs transition-colors ${
+                  assignmentScope === "ALL"
+                    ? "bg-[#0F172A] text-white font-semibold"
+                    : "text-slate-700 hover:bg-[#F1EFEA]"
+                }`}
+              >
+                All Cases ({cases.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setAssignmentScope("MINE")}
+                className={`px-3 py-1.5 font-mono rounded-xs transition-colors ${
+                  assignmentScope === "MINE"
+                    ? "bg-[#8C733E] text-white font-semibold"
+                    : "text-slate-700 hover:bg-[#F1EFEA]"
+                }`}
+              >
+                Assigned to Me ({assignedToMeCount})
+              </button>
+              {currentUser?.role === "ADMIN" && (
+                <button
+                  type="button"
+                  onClick={() => setAssignmentScope("UNASSIGNED")}
+                  className={`px-3 py-1.5 font-mono rounded-xs transition-colors ${
+                    assignmentScope === "UNASSIGNED"
+                      ? "bg-amber-800 text-white font-semibold"
+                      : "text-slate-700 hover:bg-[#F1EFEA]"
+                  }`}
+                >
+                  Unassigned ({unassignedCount})
+                </button>
+              )}
+            </div>
+            <span className="text-[11px] font-mono text-slate-600">
+              {currentUser?.role === "ADMIN"
+                ? "Admin Clearance: Can assign/reassign Investigating Officers inside any dossier"
+                : "Investigator Clearance: Viewing all station cases • Assignment managed by Admin"}
+            </span>
+          </div>
+
           {/* Filter Bar */}
           <div className="bg-white border border-[#D8D5CD] p-3 rounded-xs mb-6 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs font-sans">
             <div>
@@ -132,6 +184,7 @@ export default function InvestigatorCasesPage() {
                 <option value="UNDER_INVESTIGATION">UNDER INVESTIGATION</option>
                 <option value="EVIDENCE_COLLECTED">EVIDENCE COLLECTED</option>
                 <option value="CHARGESHEET_FILED">CHARGESHEET FILED</option>
+                <option value="SOLVED">SOLVED (Forwarded)</option>
                 <option value="CLOSED">CLOSED</option>
               </select>
             </div>
@@ -243,6 +296,11 @@ export default function InvestigatorCasesPage() {
                         <span className="text-xs text-slate-800 font-medium">
                           {k.assignedToName || "Unassigned"}
                         </span>
+                        {k.assignedToId === currentUser?.id && (
+                          <span className="ml-1.5 font-mono text-[9px] px-1.5 py-0.5 bg-[#FBF8F1] border border-[#8C733E]/60 text-[#8C733E] rounded-xs font-semibold">
+                            YOU
+                          </span>
+                        )}
                       </td>
                       <td className="font-mono text-[11px] text-slate-500">
                         {new Date(k.createdAt).toLocaleDateString("en-GB", {

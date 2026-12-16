@@ -83,16 +83,28 @@ export const Sidebar: React.FC<SidebarProps> = ({ userRole }) => {
             badge: null,
             section: "CITIZEN SERVICES",
           },
+          {
+            label: "Crime Hotspot Map",
+            href: "/citizen/crime-map",
+            badge: "Safety Map",
+            section: "CITIZEN SERVICES",
+          },
+          {
+            label: "Police News & Alerts",
+            href: "/citizen/news",
+            badge: "Bulletins",
+            section: "CITIZEN SERVICES",
+          },
         ]
       : []),
-    {
-      label: "Evaluation & Metrics",
-      href: "/evaluation",
-      badge: "Benchmark",
-      section: "INTELLIGENCE & METRICS",
-    },
     ...(isAdmin
       ? [
+          {
+            label: "Evaluation & Metrics",
+            href: "/evaluation",
+            badge: "Benchmark",
+            section: "INTELLIGENCE & METRICS",
+          },
           {
             label: "User Management",
             href: "/admin/users",
@@ -103,6 +115,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ userRole }) => {
             label: "System Audit Trail",
             href: "/admin/audit",
             badge: "Logs",
+            section: "ADMINISTRATION",
+          },
+          {
+            label: "Public News Bulletins",
+            href: "/citizen/news",
+            badge: "Publish",
             section: "ADMINISTRATION",
           },
         ]

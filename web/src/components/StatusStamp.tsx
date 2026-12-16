@@ -26,6 +26,9 @@ export const StatusStamp: React.FC<StatusStampProps> = ({ status, type = "case" 
       case "CHARGESHEET_FILED":
         colorClasses = "border-purple-700 bg-purple-50 text-purple-900";
         break;
+      case "SOLVED":
+        colorClasses = "border-emerald-800 bg-emerald-100 text-emerald-950 font-bold";
+        break;
       case "CLOSED":
         colorClasses = "border-emerald-700 bg-emerald-50 text-emerald-900";
         break;
